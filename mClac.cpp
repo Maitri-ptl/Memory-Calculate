@@ -1,5 +1,6 @@
 #include <iostream>
 #include <vector>
+#include <string>
 using namespace std;
 
 template <typename T1, typename T2>
@@ -15,9 +16,27 @@ public:
         this->Id = Id;
         this->name = name;
     }
+
+    T1 getId()
+    {
+        return this->Id;
+    }
+
+    T2 getName()
+    {
+        return this->name;
+    }
+
+    void setMemoryClac()
+    {
+        cout << "Enter Student Id: ";
+        cin >> this->Id;
+        cout << "Enter Student Name: ";
+        cin >> this->name;
+    }
     void getMemoryClac()
     {
-        cout << "Student Id is: " << this->Id << endl;
+        cout << "\n Student Id is: " << this->Id << endl;
         cout << "Student Name is: " << this->name << endl;
     }
 };
@@ -27,17 +46,16 @@ int main()
     vector<int> v1;
     vector<string> v2;
 
-    int id, choice;
+    int id, choice = -1;
     string name;
 
-    while (choice != 0)
+    do
     {
-        cout<<endl;
+        cout << endl;
         cout << "1 - Insert student Id and Name" << endl;
         cout << "2 - Delete student Id and Name" << endl;
         cout << "3 - Search student by Id" << endl;
-        cout << "4 - Search student by Name" << endl;
-        cout << "5 - Display students data" << endl;
+        cout << "4 - Display students data" << endl;
         cout << "0 - Exit" << endl;
 
         cout << "Enter your choice: ";
@@ -47,23 +65,34 @@ int main()
         {
         case 1:
         {
-            cout << "Enter your id: ";
-            cin >> id;
-            v1.push_back(id);
-
-            cout << "Enter your name: ";
-            cin >> name;
-            v2.push_back(name);
-            cout<<endl;
+            MemoryClac<int, string> m1(id, name);
+            m1.setMemoryClac();
+            v1.push_back(m1.getId());
+            v2.push_back(m1.getName());
+            cout << endl;
             break;
         }
         case 2:
         {
             if (!v1.empty())
             {
-                v1.pop_back();
-                v2.pop_back();
-                cout << "Student Deleted successfully.."<<endl;
+
+                cout << "Enter Student Id: ";
+                cin >> id;
+
+                bool found = false;
+
+                for (int i = 0; i < v1.size(); i++)
+                {
+                    if (v1[i] == id)
+                    {
+                        v1.erase(v1.begin() + i);
+                        v2.erase(v2.begin() + i);
+                        cout << "\n Student Deleted successfully.." << endl;
+                        found = true;
+                        break;
+                    }
+                }
             }
             else
             {
@@ -74,18 +103,20 @@ int main()
         }
         case 3:
         {
-            int searchId;
+
             cout << "Enter Id: ";
-            cin >> searchId;
+            cin >> id;
 
             bool found = false;
 
             for (int i = 0; i < v1.size(); i++)
             {
-                if (v1[i] == searchId)
+                if (v1[i] == id)
                 {
-                    cout << "Student Id: " << v1.front()<<endl;
+                    MemoryClac<int, string> m1(v1[i], v2[i]);
+                    m1.getMemoryClac();
                     found = true;
+                    break;
                 }
             }
 
@@ -98,36 +129,13 @@ int main()
         }
         case 4:
         {
-            string searchName;
-            cout << "Enter Name: ";
-            cin >> searchName;
-
-            bool found = false;
-            for (int i = 0; i < v2.size(); i++)
-            {
-                if (v2[i] == searchName)
-                {
-                    cout << "Student Name: " << v2.front()<<endl;
-                    found = true;
-                }
-            }
-
-            if (!found)
-            {
-                cout << "Student not Found";
-            }
-
-            break;
-        }
-        case 5:
-        {
             if (!v1.empty())
             {
                 for (int i = 0; i < v1.size(); i++)
                 {
+                    MemoryClac<int, string> m1(v1[i], v2[i]);
+                    m1.getMemoryClac();
                     cout << endl;
-                    cout << "Student Id: " << v1[i] << endl;
-                    cout << "Student Name: " << v2[i] << endl;
                 }
             }
             else
@@ -145,7 +153,7 @@ int main()
             cout << "Invalid choice";
             break;
         }
-    }
+    }while (choice != 0);
 
     return 0;
 }
