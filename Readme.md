@@ -57,10 +57,10 @@ A C++ class template is implemented to manage student information using two diff
 
 ![alt text](<img/Screenshot 2026-12-28 190322.png>)
 ![alt text](<img/Screenshot 2026-12-28 190339.png>)
-![alt text](<img/Screenshot 2026-12-28 190503.png>)
-![alt text](<img/Screenshot 2026-12-28 190433.png>)
 ![alt text](<img/Screenshot 2026-12-28 190450.png>)
+![alt text](<img/Screenshot 2026-12-28 190433.png>)
 ![alt text](<img/Screenshot 2026-12-28 190417.png>)
+![alt text](<img/Screenshot 2026-12-28 190503.png>)
 
 ## Installation & Execution
 
