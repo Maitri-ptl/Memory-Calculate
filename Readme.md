@@ -100,7 +100,7 @@ For Linux/macOS:
 
 Click the link below to watch the project demonstration:
 
-[Watch Project Demo] (https://drive.google.com/file/d/1apoq-D9__4wpUc5-6ekZ536eNyTlHMUO/view?usp=drive_link)
+[Watch Project Demo] (https://drive.google.com/file/d/1o5ChsvvPNdczWtBLiiTkcE9cjpiQKbkg/view?usp=drive_link)
 
 ## Learning Outcomes
 
